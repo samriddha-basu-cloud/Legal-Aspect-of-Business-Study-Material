@@ -2,7 +2,9 @@
 
 Study material for the **Legal Aspects of Business** course (Course code T1140, 2 credits, 30 hours) in the MBA programme at Symbiosis International (Deemed University). It is written for students specialising in **Operations**. Every unit links the law to procurement, production, logistics, quality and vendor management.
 
-The material is a static website that you can open locally or serve with GitHub Pages.
+**Live site:** https://legal-aspects-of-business.vercel.app (hosted on Vercel; it redeploys automatically on every push to `main`).
+
+The material is a static website that you can also open locally.
 
 ## Contents
 
@@ -38,6 +40,7 @@ Each unit includes:
 
 ## Viewing
 
+- **Online:** https://legal-aspects-of-business.vercel.app
 - **Locally:** open `index.html` in any browser.
 - **GitHub Pages:** go to **Settings → Pages → Build and deployment**. Choose **Source: Deploy from a branch**, branch `main`, folder `/ (root)`. The site will be at `https://<user>.github.io/Legal-Aspect-of-Business-Study-Material/`.
 
