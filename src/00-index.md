@@ -38,6 +38,7 @@ description: Detailed study notes on Indian business law for MBA Operations stud
 <a class="card" href="unit-7.html"><div class="c-num">Unit 7 · 6 hrs</div><div class="c-title">Corporate Laws</div><div class="c-text">Types of companies, promoters, MoA and AoA, directors, lifting the corporate veil, majority rule and minority protection, and winding up.</div></a>
 <a class="card" href="unit-8.html"><div class="c-num">Unit 8 · 7 hrs</div><div class="c-title">IT and IPR</div><div class="c-text">Trademarks, copyright, designs, patents, trade secrets, NDAs, IPR procedures, enforcement, and the IT Act (jurisdiction, penalties, offences) together with the DPDP Act.</div></a>
 <a class="card" href="revision.html"><div class="c-num">Exam kit</div><div class="c-title">Quick Revision & Case Index</div><div class="c-text">A one-page summary of every unit, an index of landmark cases, the key numbers and limits, and exam-answer templates.</div></a>
+<a class="card" href="progress.html"><div class="c-num">Tracker</div><div class="c-title">My Progress</div><div class="c-text">Tick off sections and see your progress by unit, time studied, sessions and streak. You can also resume where you stopped and back up your progress to move it between devices.</div></a>
 </div>
 
 ## Recommended books (from the syllabus)

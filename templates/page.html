@@ -26,7 +26,12 @@
   <nav class="sidebar" aria-label="Units">
     <div class="sidebar-head">Course map</div>
     <ul class="nav">{{nav}}</ul>
-    <div class="sidebar-progress"><div class="sp-label">Units studied: <b data-progress-count>0</b>/8</div><div class="sp-bar"><span data-progress-bar></span></div></div>
+    <a class="sidebar-progress" href="progress.html" title="Open My Progress dashboard">
+      <div class="sp-label">Overall progress <b data-overall>0%</b></div>
+      <div class="sp-bar"><span data-progress-bar></span></div>
+      <div class="sp-sub"><span data-today>Today: 0m</span><span data-streak></span></div>
+      <div class="sp-link">My Progress →</div>
+    </a>
   </nav>
   <main class="content" id="main">
     <article>
@@ -51,6 +56,7 @@
 <div class="overlay"></div>
 <button class="top-btn" aria-label="Back to top">↑</button>
 <script src="assets/search-index.js"></script>
+<script src="assets/manifest.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

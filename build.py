@@ -102,11 +102,12 @@ def main():
             label = m.get("nav", m["title"])
             num = m.get("unit", "")
             badge = f'<span class="nav-num">{num}</span>' if num else '<span class="nav-num nav-icon">' + m.get("icon", "•") + "</span>"
-            tick = f'<span class="nav-tick" data-done="{m["slug"]}" aria-hidden="true">✓</span>' if num else ""
+            tick = f'<span class="nav-pct" data-pct="{m["slug"]}"></span>' if num else ""
             items.append(f'<li><a class="{cls}" href="{m["slug"]}.html">{badge}<span class="nav-label">{label}</span>{tick}</a></li>')
         return "\n".join(items)
 
     search_index = []
+    manifest = []
     for i, p in enumerate(pages):
         m = p["meta"]
         md = markdown.Markdown(extensions=EXTENSIONS, extension_configs=EXT_CONFIG)
@@ -128,7 +129,7 @@ def main():
             meta_line = f'<div class="unit-meta"><span>{kicker}</span>' + (f'<span>{hours} teaching hours</span>' if hours else "") + f'<span class="read-time" data-read-time></span></div>'
         done_btn = ""
         if unit:
-            done_btn = f'<div class="done-wrap"><button class="done-btn" data-mark="{m["slug"]}">Mark this unit as studied</button></div>'
+            done_btn = f'<div class="done-wrap"><button class="done-btn" data-mark="{m["slug"]}">Mark all sections as studied</button></div>'
 
         out = TEMPLATE
         replacements = {
@@ -149,12 +150,22 @@ def main():
             out = out.replace(k, v)
         (ROOT / f'{m["slug"]}.html').write_text(out, encoding="utf-8")
         search_index.extend(build_search_entries(content, m["slug"], m.get("nav", m["title"])))
+        if unit:
+            secs = [{"id": sid, "title": strip_tags(t).rstrip("#").strip()}
+                    for sid, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', content, flags=re.S)]
+            manifest.append({"slug": m["slug"], "unit": int(unit), "title": m.get("nav", m["title"]),
+                             "hours": hours, "sections": secs,
+                             "questions": content.count('<details class="question"')})
         print(f"built {m['slug']}.html  ({len(out)//1024} KB)")
 
     (ROOT / "assets" / "search-index.js").write_text(
         "window.SEARCH_INDEX = " + json.dumps(search_index, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
     print(f"search index: {len(search_index)} sections")
+    (ROOT / "assets" / "manifest.js").write_text(
+        "window.LAB_MANIFEST = " + json.dumps(manifest, ensure_ascii=False) + ";\n", encoding="utf-8"
+    )
+    print(f"manifest: {len(manifest)} units, {sum(len(u['sections']) for u in manifest)} sections")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ The material is a static website that you can also open locally.
 | `unit-7.html` | Corporate Laws: Companies Act 2013 & IBC | 6 |
 | `unit-8.html` | IT and IPR: TM, copyright, designs, patents, trade secrets, NDAs, IT Act, DPDP | 7 |
 | `revision.html` | Quick revision, key numbers, case-law index, answer templates | — |
+| `progress.html` | My Progress dashboard (study tracker) | — |
 
 Each unit includes:
 
@@ -34,7 +35,11 @@ Each unit includes:
 
 - Full-text search (press `/`).
 - Dark mode.
-- "Mark unit as studied" progress tracking, saved in your browser.
+- **Progress tracker** (saved in your browser's local storage):
+  - "Mark done" button on every section, with progress percentages per unit and overall;
+  - active study time per unit and per day, study sessions, and a daily streak;
+  - resume where you left off;
+  - a **My Progress** dashboard (`progress.html`) with export and import backup, to move your progress between devices.
 - A table of contents on each page.
 - Mobile-friendly and print-friendly layout.
 
