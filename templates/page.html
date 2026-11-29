@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · Legal Aspects of Business</title>
+<meta name="description" content="{{description}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('lab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-page="{{slug}}">
+<div class="progress-bar" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark">§</span><span class="brand-text">Legal Aspects of Business<small>T1140 · MBA (Operations)</small></span></a>
+  <div class="search">
+    <input type="search" id="search" placeholder="Search topics, sections, cases…" autocomplete="off" aria-label="Search the study material">
+    <div class="search-results" role="listbox"></div>
+  </div>
+  <button class="theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Units">
+    <div class="sidebar-head">Course map</div>
+    <ul class="nav">{{nav}}</ul>
+    <div class="sidebar-progress"><div class="sp-label">Units studied: <b data-progress-count>0</b>/8</div><div class="sp-bar"><span data-progress-bar></span></div></div>
+  </nav>
+  <main class="content" id="main">
+    <article>
+      <header class="page-head">
+        {{meta_line}}
+        <h1>{{h1}}</h1>
+        <p class="subtitle">{{subtitle}}</p>
+      </header>
+      {{content}}
+      {{done_btn}}
+      <nav class="pagers">{{prev}}{{next}}</nav>
+      <footer class="foot">Study notes prepared for MBA students. They reflect Indian law as of November 2026. These notes help you learn and are not legal advice. Always check the current Bare Act and notifications before you act.</footer>
+    </article>
+  </main>
+  <aside class="toc-col" aria-label="On this page">
+    <div class="toc-sticky">
+      <div class="toc-head">On this page</div>
+      {{toc}}
+    </div>
+  </aside>
+</div>
+<div class="overlay"></div>
+<button class="top-btn" aria-label="Back to top">↑</button>
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
