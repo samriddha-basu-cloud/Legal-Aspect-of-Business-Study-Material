@@ -6,7 +6,7 @@
   --blue:#24508f; --blue-soft:#e7eef9; --green:#2f6b2f; --green-soft:#e8f3e5;
   --violet:#5b3c8f; --violet-soft:#efe9f8; --code:#f1eee6;
   --shadow:0 1px 2px rgba(20,25,40,.06),0 6px 24px rgba(20,25,40,.06);
-  --radius:12px; --sidebar:280px; --toc:240px; --top:60px;
+  --radius:12px; --sidebar:280px; --toc:240px; --hdr:60px; --modebar:0px; --top:calc(var(--hdr) + var(--modebar));
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -19,7 +19,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:2px}
 a:hover{color:var(--accent-2)}
@@ -27,7 +27,7 @@ a:hover{color:var(--accent-2)}
 /* Top bar */
 .progress-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
 .progress-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--amber))}
-.topbar{position:sticky;top:0;z-index:50;height:var(--top);display:flex;align-items:center;gap:14px;padding:0 18px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;gap:14px;padding:0 18px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
 .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;font:600 20px var(--serif);flex:none}
 .brand-text{font:600 15px/1.15 var(--sans);white-space:nowrap}
@@ -290,3 +290,166 @@ h3.pg-h{margin:30px 0 10px}
   .admonition,details,.card,.flow>div{box-shadow:none}
   h2{page-break-after:avoid}
 }
+
+
+/* =====================================================================
+   Study-mode tabs (header on desktop, sticky bar on tablet/phone)
+   ===================================================================== */
+.mode-tabs{display:flex;gap:4px}
+.mode-tabs a{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.mode-tabs a:hover{background:var(--bg);color:var(--ink)}
+.mode-tabs a.on{background:var(--accent);color:#fff}
+[data-theme="dark"] .mode-tabs a.on{color:#1a1f29}
+.mode-tabs.in-header{margin-left:14px}
+.mode-tabs.modebar{display:none}
+
+/* =====================================================================
+   Simple Notes page
+   ===================================================================== */
+.standalone .sidebar{display:none}
+.standalone .menu-btn{display:none!important}
+.standalone .layout{grid-template-columns:minmax(0,1fr) var(--toc)}
+.easy-how{padding:14px 18px;border-radius:var(--radius);background:var(--blue-soft);border:1px solid var(--line);margin-bottom:18px;font-size:15px}
+.easy-how p{margin:0}
+.unit-tabs{position:sticky;top:var(--top);z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 8px;background:var(--bg);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.unit-tabs::-webkit-scrollbar{display:none}
+.unit-tabs button{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);font:600 13.5px var(--sans);cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.unit-tabs button b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--ink-2);font-size:12.5px}
+.unit-tabs button:hover{border-color:var(--accent)}
+.unit-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.unit-tabs button[aria-selected="true"] b{background:rgba(255,255,255,.22);color:#fff}
+[data-theme="dark"] .unit-tabs button[aria-selected="true"]{color:#1a1f29}
+[data-theme="dark"] .unit-tabs button[aria-selected="true"] b{color:#1a1f29}
+.js .easy-panel[hidden]{display:none}
+.easy-panel>h2:first-child{margin-top:18px}
+.page-easy article h3{font-size:22px;margin-top:38px;padding-top:4px}
+.page-easy article blockquote{font-family:var(--sans);font-size:15.5px;line-height:1.6;color:var(--ink);background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:10px 16px;margin:12px 0 16px}
+.page-easy article blockquote p{margin:0}
+.page-easy article blockquote strong:first-child{color:var(--amber)}
+.page-easy li>blockquote{margin:8px 0}
+.admonition.oneline{border:0;background:linear-gradient(135deg,var(--accent),#b23a48);color:#fff;padding:18px 20px;box-shadow:var(--shadow)}
+.admonition.oneline .admonition-title{color:rgba(255,255,255,.85);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.admonition.oneline .admonition-title::before{content:"💡"}
+.admonition.oneline p{font-size:17.5px;line-height:1.55;font-family:var(--serif);font-weight:500}
+[data-theme="dark"] .admonition.oneline{background:linear-gradient(135deg,#5b1d27,#3a2328)}
+.panel-nav{display:flex;gap:12px;margin:34px 0 8px}
+.panel-nav button{flex:1;padding:14px 16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14.5px var(--sans);cursor:pointer;text-align:left}
+.panel-nav button.next{text-align:right}
+.panel-nav button:hover{border-color:var(--accent)}
+.panel-nav button small{display:block;font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+
+/* =====================================================================
+   Responsive: tablets (iPad) and phones
+   ===================================================================== */
+.search input{font-size:16px} /* 16px+ stops iOS from zooming the page on focus */
+body.menu-open{overflow:hidden}
+.table-wrap{
+  background:
+    linear-gradient(to right,var(--paper) 30%,rgba(255,255,255,0)) 0 0,
+    linear-gradient(to left,var(--paper) 30%,rgba(255,255,255,0)) 100% 0,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.14),rgba(0,0,0,0)) 0 0,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.14),rgba(0,0,0,0)) 100% 0;
+  background-color:var(--paper);background-repeat:no-repeat;
+  background-size:40px 100%,40px 100%,14px 100%,14px 100%;
+  background-attachment:local,local,scroll,scroll;
+  -webkit-overflow-scrolling:touch}
+[data-theme="dark"] .table-wrap{
+  background:
+    linear-gradient(to right,var(--paper) 30%,rgba(26,31,41,0)) 0 0,
+    linear-gradient(to left,var(--paper) 30%,rgba(26,31,41,0)) 100% 0,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.5),rgba(0,0,0,0)) 0 0,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),rgba(0,0,0,0)) 100% 0;
+  background-color:var(--paper);background-repeat:no-repeat;
+  background-size:40px 100%,40px 100%,14px 100%,14px 100%;
+  background-attachment:local,local,scroll,scroll}
+.table-wrap table{background:transparent}
+.top-btn{bottom:calc(18px + env(safe-area-inset-bottom));right:calc(18px + env(safe-area-inset-right))}
+.resume-toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+.topbar{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+
+/* Small laptops & iPad landscape (1024–1199): slimmer sidebar */
+@media (min-width:861px) and (max-width:1199px){
+  :root{--sidebar:250px}
+  .content{padding:28px 32px 56px}
+}
+@media (max-width:1200px){
+  .standalone .layout{grid-template-columns:1fr}
+}
+/* Header tabs move to their own bar below the header */
+@media (max-width:1099px){
+  :root{--modebar:46px}
+  .mode-tabs.in-header{display:none}
+  .mode-tabs.modebar{display:flex;position:sticky;top:var(--hdr);z-index:48;height:var(--modebar);align-items:center;justify-content:center;gap:6px;padding:0 10px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .mode-tabs.modebar::-webkit-scrollbar{display:none}
+  .mode-tabs.modebar a{padding:7px 14px}
+}
+/* iPad portrait & phones: sidebar becomes a slide-in drawer */
+@media (max-width:860px){
+  .sidebar{height:calc(100vh - var(--top));height:calc(100dvh - var(--top));padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .search-results{position:fixed;left:10px;right:10px;top:calc(var(--hdr) + 2px);max-height:calc(100vh - var(--hdr) - 24px);max-height:calc(100dvh - var(--hdr) - 24px)}
+  .content{padding:22px clamp(16px,4vw,32px) 52px}
+  h2.has-done{flex-wrap:wrap}
+  .page-head{margin-bottom:20px}
+  .subtitle{font-size:16.5px}
+  .pagers{flex-direction:column}
+  .pager.next{text-align:left}
+}
+/* Phones */
+@media (max-width:640px){
+  :root{--hdr:56px}
+  .topbar{gap:10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .brand-mark{width:32px;height:32px;font-size:18px}
+  .mode-tabs.modebar{justify-content:flex-start}
+  .mode-tabs.modebar a{font-size:13px;padding:7px 12px}
+  body{font-size:16px;line-height:1.68}
+  h1{font-size:30px}
+  h2{font-size:22.5px;margin-top:40px}
+  h3{font-size:19px;margin-top:28px}
+  .page-easy article h3{font-size:19.5px;margin-top:30px}
+  ul,ol{padding-left:20px}
+  table{font-size:13.5px}
+  th,td{padding:9px 11px}
+  th{white-space:normal}
+  .admonition,details{padding:12px 14px;border-radius:10px}
+  details{padding:0}
+  details>summary{padding:12px 14px}
+  details>*:not(summary){margin-left:14px;margin-right:14px}
+  .admonition>ul,.admonition>ol{padding-left:18px}
+  .tree{padding:12px 12px;font-size:14px}
+  .tree ul{padding-left:14px}
+  .flow>div{padding:12px 14px}
+  .grid2>div{padding:14px}
+  .cards{grid-template-columns:1fr}
+  .unit-meta span{font-size:11px;padding:3px 9px}
+  blockquote{font-size:16.5px;padding:4px 14px}
+  .done-btn{width:100%}
+  .panel-nav{flex-direction:column}
+  .panel-nav button.next{text-align:left}
+  .resume-toast{left:10px;right:10px;transform:none;max-width:none}
+  .resume-toast.hide{transform:translateY(20px)}
+  .pg-v{font-size:24px}
+  .easy-how{font-size:14.5px}
+  .admonition.oneline p{font-size:16.5px}
+}
+@media (max-width:480px){
+  .mode-tabs.modebar{gap:2px;padding:0 6px;justify-content:space-between}
+  .mode-tabs.modebar a{font-size:13px;padding:7px 10px}
+  .mode-tabs.modebar a span{display:none}
+}
+/* Phones in landscape: keep the header bars short */
+@media (max-height:500px) and (orientation:landscape){
+  :root{--hdr:50px;--modebar:40px}
+  .unit-tabs{padding:6px 2px}
+}
+/* Touch screens: bigger tap targets */
+@media (pointer:coarse){
+  .nav a{min-height:46px}
+  .toc a{padding:7px 10px}
+  .sec-done{padding:7px 12px}
+  .theme-btn,.menu-btn{width:42px;height:42px}
+  .search input{height:42px}
+  details>summary{min-height:46px}
+  .headerlink{display:none}
+}
+/* Simple Notes: leave room for the sticky unit tabs when jumping to a heading */
+html:has(body.page-easy){scroll-padding-top:calc(var(--top) + 78px)}

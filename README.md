@@ -21,6 +21,7 @@ The material is a static website that you can also open locally.
 | `unit-8.html` | IT and IPR: TM, copyright, designs, patents, trade secrets, NDAs, IT Act, DPDP | 7 |
 | `revision.html` | Quick revision, key numbers, case-law index, answer templates | — |
 | `progress.html` | My Progress dashboard (study tracker) | — |
+| `easy.html` | ✨ **Simple Notes**: the whole syllabus in plain language, with an everyday example for every concept, memory tricks and self-tests (one tab per unit) | — |
 
 Each unit includes:
 
@@ -33,6 +34,8 @@ Each unit includes:
 
 ## Site features
 
+- Three study tabs in the header: **Detailed Notes**, **Simple Notes** and **My Progress**.
+- Responsive layout for phones, iPads (portrait and landscape) and desktops, with touch-friendly tap targets and safe-area support for notched phones.
 - Full-text search (press `/`).
 - Dark mode.
 - **Progress tracker** (saved in your browser's local storage):

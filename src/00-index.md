@@ -26,6 +26,9 @@ description: Detailed study notes on Indian business law for MBA Operations stud
 
 **Learning objective (from the syllabus):** to give management students a working knowledge of the legal side of doing business in India, so they gain *confidence and credibility*, and to make managers and business leaders aware of the legal consequences of their day-to-day decisions.
 
+!!! tip "New to the subject? Start with the Simple Notes"
+    The **[✨ Simple Notes](easy.html)** tab explains every unit in plain language. Each idea comes with an everyday example, a memory trick and a quick self-test. Read the Simple Notes first, then come back here for the detailed notes with sections and cases.
+
 ## The eight units
 
 <div class="cards">
@@ -38,6 +41,7 @@ description: Detailed study notes on Indian business law for MBA Operations stud
 <a class="card" href="unit-7.html"><div class="c-num">Unit 7 · 6 hrs</div><div class="c-title">Corporate Laws</div><div class="c-text">Types of companies, promoters, MoA and AoA, directors, lifting the corporate veil, majority rule and minority protection, and winding up.</div></a>
 <a class="card" href="unit-8.html"><div class="c-num">Unit 8 · 7 hrs</div><div class="c-title">IT and IPR</div><div class="c-text">Trademarks, copyright, designs, patents, trade secrets, NDAs, IPR procedures, enforcement, and the IT Act (jurisdiction, penalties, offences) together with the DPDP Act.</div></a>
 <a class="card" href="revision.html"><div class="c-num">Exam kit</div><div class="c-title">Quick Revision & Case Index</div><div class="c-text">A one-page summary of every unit, an index of landmark cases, the key numbers and limits, and exam-answer templates.</div></a>
+<a class="card" href="easy.html"><div class="c-num">Easy mode</div><div class="c-title">✨ Simple Notes</div><div class="c-text">The whole syllabus in plain language, with simple examples, memory tricks and quick self-tests for every unit.</div></a>
 <a class="card" href="progress.html"><div class="c-num">Tracker</div><div class="c-title">My Progress</div><div class="c-text">Tick off sections and see your progress by unit, time studied, sessions and streak. You can also resume where you stopped and back up your progress to move it between devices.</div></a>
 </div>
 

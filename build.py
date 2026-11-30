@@ -94,9 +94,19 @@ def main():
         pages.append({"file": f, "meta": meta, "body": body})
 
     # Sidebar navigation
+    chain = [p for p in pages if p["meta"].get("standalone") != "yes"]
+
+    def mode_tabs(slug, cls):
+        tabs = [("notes", "index.html", "📘", "Detailed Notes"), ("easy", "easy.html", "✨", "Simple Notes"),
+                ("progress", "progress.html", "📊", "My Progress")]
+        cur = "easy" if slug == "easy" else "progress" if slug == "progress" else "notes"
+        return f'<nav class="mode-tabs {cls}" aria-label="Study modes">' + "".join(
+            f'<a href="{h}" class="{"on" if k == cur else ""}"' + (' aria-current="page"' if k == cur else "") +
+            f'><span aria-hidden="true">{i}</span>{t}</a>' for k, h, i, t in tabs) + "</nav>"
+
     def nav_html(active_slug):
         items = []
-        for p in pages:
+        for p in chain:
             m = p["meta"]
             cls = "active" if m["slug"] == active_slug else ""
             label = m.get("nav", m["title"])
@@ -114,11 +124,12 @@ def main():
         content = md.convert(p["body"])
         toc = md.toc if getattr(md, "toc_tokens", None) else ""
         prev_link = next_link = ""
-        if i > 0:
-            pm = pages[i - 1]["meta"]
+        ci = chain.index(p) if p in chain else -1
+        if ci > 0:
+            pm = chain[ci - 1]["meta"]
             prev_link = f'<a class="pager prev" href="{pm["slug"]}.html"><small>Previous</small><span>← {pm.get("nav", pm["title"])}</span></a>'
-        if i < len(pages) - 1:
-            nm = pages[i + 1]["meta"]
+        if 0 <= ci < len(chain) - 1:
+            nm = chain[ci + 1]["meta"]
             next_link = f'<a class="pager next" href="{nm["slug"]}.html"><small>Next</small><span>{nm.get("nav", nm["title"])} →</span></a>'
 
         unit = m.get("unit", "")
@@ -145,6 +156,9 @@ def main():
             "{{slug}}": m["slug"],
             "{{h1}}": m.get("h1", m["title"]),
             "{{subtitle}}": m.get("subtitle", ""),
+            "{{mode_tabs}}": mode_tabs(m["slug"], "in-header"),
+            "{{mode_bar}}": mode_tabs(m["slug"], "modebar"),
+            "{{body_class}}": "page-" + m["slug"] + (" standalone" if m.get("standalone") == "yes" else ""),
         }
         for k, v in replacements.items():
             out = out.replace(k, v)

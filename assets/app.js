@@ -87,6 +87,13 @@
     var w = document.createElement("div"); w.className = "table-wrap";
     t.parentNode.insertBefore(w, t); w.appendChild(t);
   });
+  // wide tables keep readable column widths on phones (they scroll sideways instead of squashing)
+  document.querySelectorAll("article table").forEach(function (t) {
+    var row = t.querySelector("tr"); if (!row) return;
+    var cols = row.children.length;
+    if (cols >= 4) t.style.minWidth = (cols * 128) + "px";
+    else if (cols === 3) t.style.minWidth = "420px";
+  });
 
   var themeBtn = document.querySelector(".theme-btn");
   themeBtn && themeBtn.addEventListener("click", function () {
@@ -102,6 +109,8 @@
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
   });
   document.querySelector(".overlay").addEventListener("click", closeMenu);
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeMenu(); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 860) closeMenu(); });
   document.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", closeMenu); });
 
   var bar = document.querySelector(".progress-bar span");
@@ -211,6 +220,71 @@
       var st0 = load(), u0 = st0.units[UNIT.slug];
       if (u0 && u0.q && u0.q[i]) d.classList.add("attempted");
     });
+  }
+
+  /* ------------------------------------------------- Simple Notes: tabs */
+  var tabsRoot = document.querySelector(".easy-tabs");
+  if (tabsRoot) {
+    var panels = Array.prototype.slice.call(tabsRoot.querySelectorAll(".easy-panel"));
+    var bar2 = document.createElement("div");
+    bar2.className = "unit-tabs"; bar2.setAttribute("role", "tablist"); bar2.setAttribute("aria-label", "Units");
+    panels.forEach(function (pn, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.id = "tab-" + pn.id;
+      b.setAttribute("aria-controls", pn.id);
+      b.innerHTML = "<b>" + esc(pn.getAttribute("data-tab")) + "</b>" + esc(pn.getAttribute("data-label"));
+      b.addEventListener("click", function () { activate(i, true); history.replaceState(null, "", "#" + pn.id); });
+      bar2.appendChild(b);
+      pn.setAttribute("role", "tabpanel"); pn.setAttribute("aria-labelledby", b.id);
+      // previous / next unit buttons at the end of each panel
+      var nav = document.createElement("div"); nav.className = "panel-nav";
+      if (i > 0) nav.innerHTML += '<button type="button" class="prev" data-go="' + (i - 1) + '"><small>Previous</small>← Unit ' + esc(panels[i - 1].getAttribute("data-tab")) + ': ' + esc(panels[i - 1].getAttribute("data-label")) + '</button>';
+      if (i < panels.length - 1) nav.innerHTML += '<button type="button" class="next" data-go="' + (i + 1) + '"><small>Next</small>Unit ' + esc(panels[i + 1].getAttribute("data-tab")) + ': ' + esc(panels[i + 1].getAttribute("data-label")) + ' →</button>';
+      pn.appendChild(nav);
+    });
+    tabsRoot.parentNode.insertBefore(bar2, tabsRoot);
+    tabsRoot.addEventListener("click", function (ev) {
+      var g = ev.target.closest("[data-go]"); if (!g) return;
+      var i = +g.getAttribute("data-go"); activate(i, true); history.replaceState(null, "", "#" + panels[i].id);
+    });
+    bar2.addEventListener("keydown", function (ev) {
+      var cur = panels.findIndex(function (p) { return !p.hidden; });
+      if (ev.key === "ArrowRight" && cur < panels.length - 1) { activate(cur + 1, true); bar2.children[cur + 1].focus(); }
+      if (ev.key === "ArrowLeft" && cur > 0) { activate(cur - 1, true); bar2.children[cur - 1].focus(); }
+    });
+    var tocTop = Array.prototype.slice.call(document.querySelectorAll(".toc > ul > li"));
+    var activate = function (i, scroll) {
+      panels.forEach(function (pn, j) {
+        pn.hidden = j !== i;
+        var b = bar2.children[j];
+        b.setAttribute("aria-selected", j === i ? "true" : "false");
+        b.tabIndex = j === i ? 0 : -1;
+      });
+      bar2.children[i].scrollIntoView({ block: "nearest", inline: "center" });
+      var h2 = panels[i].querySelector("h2");
+      tocTop.forEach(function (li) {
+        var a = li.querySelector("a"); li.hidden = !(h2 && a && a.getAttribute("href") === "#" + h2.id);
+      });
+      try { localStorage.setItem("lab-easy-tab", panels[i].id); } catch (e) {}
+      if (scroll) {
+        var y = bar2.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(bar2).top || 0);
+        if (window.scrollY > y) window.scrollTo({ top: y });
+      }
+    };
+    var fromHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1)); if (!id) return false;
+      var el = document.getElementById(id); if (!el) return false;
+      var pn = el.classList.contains("easy-panel") ? el : el.closest(".easy-panel"); if (!pn) return false;
+      activate(panels.indexOf(pn), false);
+      if (pn !== el) setTimeout(function () { el.scrollIntoView(); }, 30);
+      return true;
+    };
+    window.addEventListener("hashchange", fromHash);
+    if (!fromHash()) {
+      var saved = null; try { saved = localStorage.getItem("lab-easy-tab"); } catch (e) {}
+      var si = panels.findIndex(function (p) { return p.id === saved; });
+      activate(si >= 0 ? si : 0, false);
+    }
   }
 
   /* --------------------------------------------- time & session tracking */
@@ -338,7 +412,7 @@
     }).join("");
 
     var names = {}; MANIFEST.forEach(function (m) { names[m.slug] = "U" + m.unit; });
-    names.index = "Home"; names.revision = "Revision"; names.progress = "Progress";
+    names.index = "Home"; names.revision = "Revision"; names.progress = "Progress"; names.easy = "Simple";
     var sess = st.sessions.slice().reverse().slice(0, 15).map(function (s) {
       return '<tr><td>' + fmtDate(s.s) + '</td><td>' + fmtTime(s.s) + '–' + fmtTime(s.e) + '</td><td><b>' + fmtDur(s.t) + '</b></td><td>' +
         s.p.map(function (p) { return '<span class="pg-chip">' + esc(names[p] || p) + '</span>'; }).join(" ") + '</td></tr>';
